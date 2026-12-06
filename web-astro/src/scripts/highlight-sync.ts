@@ -4,8 +4,9 @@ import {
   loadSyncSettings,
   saveSyncSettings,
   syncChapter,
+  syncEverything,
 } from '../lib/highlight-sync';
-import { applyRemoteState } from '../lib/highlight-store';
+import { applyRemoteState, storedChapters } from '../lib/highlight-store';
 
 export function createHighlightSync(options: {
   db: IDBDatabase;
@@ -28,6 +29,7 @@ export function createHighlightSync(options: {
   let timer = 0;
   let running: Promise<boolean> | undefined;
   let again = false;
+  let everythingPending = false;
 
   function show(message: string, failed = false) {
     status.textContent = message;
@@ -49,18 +51,27 @@ export function createHighlightSync(options: {
     gistLink.hidden = !settings?.gistUrl;
     if (settings?.gistUrl) gistLink.href = settings.gistUrl;
   }
-  async function run(keepalive: boolean): Promise<boolean> {
+  async function run(
+    keepalive: boolean,
+    everything: boolean,
+  ): Promise<boolean> {
     let synced = false;
     show(t('Syncing…'));
     syncNow.disabled = true;
     do {
+      const whole = everything || everythingPending;
+      everythingPending = false;
       again = false;
       try {
-        const result = await syncChapter({
+        // Page load, focus and edits only move this chapter. Turning sync on and
+        // "Sync now" move every chapter, so a new browser adopts the whole book.
+        const request = whole ? syncEverything : syncChapter;
+        const result = await request({
           settings: settings!,
           backend: {
-            apply: (remote) =>
-              applyRemoteState(options.db, remote, options.chapter),
+            apply: (remote, chapter) =>
+              applyRemoteState(options.db, remote, chapter),
+            chapters: () => storedChapters(options.db),
           },
           chapter: options.chapter,
           keepalive,
@@ -80,13 +91,14 @@ export function createHighlightSync(options: {
     syncNow.disabled = false;
     return synced;
   }
-  function sync(keepalive = false): Promise<boolean> {
+  function sync(keepalive = false, everything = false): Promise<boolean> {
     if (!settings) return Promise.resolve(false);
     if (running) {
       again = true;
+      everythingPending ||= everything;
       return running;
     }
-    running = run(keepalive).finally(() => {
+    running = run(keepalive, everything).finally(() => {
       running = undefined;
     });
     return running;
@@ -103,7 +115,7 @@ export function createHighlightSync(options: {
     settings = { token: value, gistId: null, gistUrl: null };
     token.value = '';
     connect.disabled = true;
-    const synced = await sync();
+    const synced = await sync(false, true);
     connect.disabled = false;
     if (!synced) {
       settings = null;
@@ -114,7 +126,7 @@ export function createHighlightSync(options: {
       options.notify(t('Could not save the token in this browser.'));
     renderControls();
   });
-  syncNow.addEventListener('click', () => void sync());
+  syncNow.addEventListener('click', () => void sync(false, true));
   turnOff.addEventListener('click', () => {
     clearTimeout(timer);
     settings = null;

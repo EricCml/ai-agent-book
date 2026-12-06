@@ -183,3 +183,30 @@ export function applyRemoteState(
     tx.onerror = () => reject(tx.error);
   });
 }
+
+// Chapters that hold a highlight or a deletion, read from the index alone.
+export function storedChapters(db: IDBDatabase): Promise<string[]> {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(['highlights', 'tombstones'], 'readonly');
+    const chapters = new Set<string>();
+    let pending = 0;
+    for (const name of ['highlights', 'tombstones']) {
+      pending++;
+      const request = tx
+        .objectStore(name)
+        .index('chapter')
+        .openKeyCursor(null, 'nextunique');
+      request.onsuccess = () => {
+        const cursor = request.result;
+        if (!cursor) {
+          if (!--pending) resolve([...chapters]);
+          return;
+        }
+        chapters.add(String(cursor.key));
+        cursor.continue();
+      };
+    }
+    tx.onabort = () => reject(tx.error);
+    tx.onerror = () => reject(tx.error);
+  });
+}

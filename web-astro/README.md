@@ -100,7 +100,9 @@ in local storage and is sent only to GitHub; it can read and write every Gist of
 that account, and anyone with the link can read a secret Gist. One secret Gist
 holds all editions and chapters, one JSON file each. A chapter syncs when its
 page loads, when the tab regains focus, when My highlights opens, and shortly
-after each change. Each sync merges the Gist copy with this browser and publishes
+after each change. Turning sync on and choosing Sync now move every chapter on
+either side, so a new browser adopts the whole book without opening each
+chapter. Each sync merges the Gist copy with this browser and publishes
 the result, so devices that edited offline keep both sets of changes: the newest
 version of a highlight or note wins, a newer draft never drops a note saved on
 another device, and a deletion stays deleted for a year.
