@@ -190,5 +190,19 @@
   "Afterword": "あとがき",
   "Appendix": "付録",
   "View source": "原文を見る",
-  "{section} · Saved in this browser": "{section} · このブラウザーに保存"
+  "{section} · Saved in this browser": "{section} · このブラウザーに保存",
+  "Sync across devices": "デバイス間で同期",
+  "Sync is off. Highlights stay in this browser.": "同期はオフです。ハイライトはこのブラウザーにだけ保存されます。",
+  "Synced with a GitHub Gist.": "GitHub Gist と同期しました。",
+  "Syncing…": "同期中…",
+  "Sync failed. Check your connection and try again.": "同期に失敗しました。接続を確認して再試行してください。",
+  "Sync failed. The GitHub token is invalid or has expired.": "同期に失敗しました。GitHub トークンが無効か、期限切れです。",
+  "Sync failed. The token needs the gist scope, or GitHub is rate limiting it.": "同期に失敗しました。トークンに gist スコープが必要か、GitHub のレート制限に達しました。",
+  "Could not save the token in this browser.": "このブラウザーにトークンを保存できませんでした。",
+  "GitHub token": "GitHub トークン",
+  "Turn on sync": "同期を有効にする",
+  "Sync now": "今すぐ同期",
+  "Turn off sync": "同期をオフにする",
+  "Open Gist": "Gist を開く",
+  "Create a classic token at github.com/settings/tokens with only the gist scope, then enter it on every device. The token stays in this browser and is sent only to GitHub. Secret Gists can be read by anyone who has their link.": "github.com/settings/tokens で gist スコープのみを選んだクラシックトークンを作成し、すべてのデバイスで同じトークンを入力してください。トークンはこのブラウザーに保存され、GitHub にのみ送信されます。シークレット Gist はリンクを知っている人なら誰でも読めます。"
 }

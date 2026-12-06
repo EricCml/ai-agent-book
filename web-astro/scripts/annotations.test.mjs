@@ -56,7 +56,15 @@ test('backup validates all records before import and strips unrecognized fields'
   ]) {
     assert.throws(() => parseBackup(backup([item, invalid])));
   }
-  assert.throws(() => parseBackup({ ...backup([item]), version: 3 }));
+  assert.throws(() => parseBackup({ ...backup([item]), version: 4 }));
+  // Sync documents carry deletions; importing one as a backup keeps the highlights only.
+  assert.deepEqual(
+    parseBackup(
+      { ...backup([item]), version: 3, deleted: [{ id: 'gone' }] },
+      chapterKey,
+    ),
+    [item],
+  );
   assert.equal(parseBackup(backup(Array(2001).fill(item))).length, 2001);
 });
 
@@ -65,6 +73,7 @@ test('note backups preserve saved text and empty drafts; old highlights still im
     ...item,
     note: '<b>Plain text</b>\nTry this next.',
     noteDraft: '',
+    updatedAt: '2026-09-08T00:00:00Z',
   };
   assert.deepEqual(
     parseBackup({
@@ -78,6 +87,7 @@ test('note backups preserve saved text and empty drafts; old highlights still im
     { ...item, note: 7 },
     { ...item, noteDraft: null },
     { ...item, note: 'x'.repeat(10001) },
+    { ...item, updatedAt: 'invalid' },
   ]) {
     assert.throws(() =>
       parseBackup({

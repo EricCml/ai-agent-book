@@ -190,5 +190,19 @@
   "Afterword": "Послесловие",
   "Appendix": "Приложение",
   "View source": "Посмотреть исходный текст",
-  "{section} · Saved in this browser": "{section} · Сохранено в этом браузере"
+  "{section} · Saved in this browser": "{section} · Сохранено в этом браузере",
+  "Sync across devices": "Синхронизация между устройствами",
+  "Sync is off. Highlights stay in this browser.": "Синхронизация выключена. Выделения хранятся только в этом браузере.",
+  "Synced with a GitHub Gist.": "Синхронизировано с GitHub Gist.",
+  "Syncing…": "Синхронизация…",
+  "Sync failed. Check your connection and try again.": "Не удалось синхронизировать. Проверьте подключение и попробуйте снова.",
+  "Sync failed. The GitHub token is invalid or has expired.": "Не удалось синхронизировать. Токен GitHub недействителен или истёк.",
+  "Sync failed. The token needs the gist scope, or GitHub is rate limiting it.": "Не удалось синхронизировать. Токену нужна область gist, или GitHub ограничивает запросы.",
+  "Could not save the token in this browser.": "Не удалось сохранить токен в этом браузере.",
+  "GitHub token": "Токен GitHub",
+  "Turn on sync": "Включить синхронизацию",
+  "Sync now": "Синхронизировать сейчас",
+  "Turn off sync": "Выключить синхронизацию",
+  "Open Gist": "Открыть Gist",
+  "Create a classic token at github.com/settings/tokens with only the gist scope, then enter it on every device. The token stays in this browser and is sent only to GitHub. Secret Gists can be read by anyone who has their link.": "Создайте классический токен на github.com/settings/tokens только с областью gist и введите один и тот же токен на каждом устройстве. Токен хранится в этом браузере и отправляется только в GitHub. Секретный Gist может прочитать любой, у кого есть ссылка."
 }

@@ -190,5 +190,19 @@
   "Afterword": "Afterword",
   "Appendix": "Appendix",
   "View source": "View source",
-  "{section} · Saved in this browser": "{section} · Saved in this browser"
+  "{section} · Saved in this browser": "{section} · Saved in this browser",
+  "Sync across devices": "Sync across devices",
+  "Sync is off. Highlights stay in this browser.": "Sync is off. Highlights stay in this browser.",
+  "Synced with a GitHub Gist.": "Synced with a GitHub Gist.",
+  "Syncing…": "Syncing…",
+  "Sync failed. Check your connection and try again.": "Sync failed. Check your connection and try again.",
+  "Sync failed. The GitHub token is invalid or has expired.": "Sync failed. The GitHub token is invalid or has expired.",
+  "Sync failed. The token needs the gist scope, or GitHub is rate limiting it.": "Sync failed. The token needs the gist scope, or GitHub is rate limiting it.",
+  "Could not save the token in this browser.": "Could not save the token in this browser.",
+  "GitHub token": "GitHub token",
+  "Turn on sync": "Turn on sync",
+  "Sync now": "Sync now",
+  "Turn off sync": "Turn off sync",
+  "Open Gist": "Open Gist",
+  "Create a classic token at github.com/settings/tokens with only the gist scope, then enter it on every device. The token stays in this browser and is sent only to GitHub. Secret Gists can be read by anyone who has their link.": "Create a classic token at github.com/settings/tokens with only the gist scope, then enter it on every device. The token stays in this browser and is sent only to GitHub. Secret Gists can be read by anyone who has their link."
 }

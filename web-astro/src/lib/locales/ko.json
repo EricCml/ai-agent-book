@@ -190,5 +190,19 @@
   "Afterword": "맺음말",
   "Appendix": "부록",
   "View source": "원문 보기",
-  "{section} · Saved in this browser": "{section} · 이 브라우저에 저장됨"
+  "{section} · Saved in this browser": "{section} · 이 브라우저에 저장됨",
+  "Sync across devices": "기기 간 동기화",
+  "Sync is off. Highlights stay in this browser.": "동기화가 꺼져 있습니다. 하이라이트는 이 브라우저에만 저장됩니다.",
+  "Synced with a GitHub Gist.": "GitHub Gist와 동기화되었습니다.",
+  "Syncing…": "동기화 중…",
+  "Sync failed. Check your connection and try again.": "동기화에 실패했습니다. 연결을 확인하고 다시 시도하세요.",
+  "Sync failed. The GitHub token is invalid or has expired.": "동기화에 실패했습니다. GitHub 토큰이 잘못되었거나 만료되었습니다.",
+  "Sync failed. The token needs the gist scope, or GitHub is rate limiting it.": "동기화에 실패했습니다. 토큰에 gist 권한이 필요하거나 GitHub 요청 한도에 걸렸습니다.",
+  "Could not save the token in this browser.": "이 브라우저에 토큰을 저장할 수 없습니다.",
+  "GitHub token": "GitHub 토큰",
+  "Turn on sync": "동기화 켜기",
+  "Sync now": "지금 동기화",
+  "Turn off sync": "동기화 끄기",
+  "Open Gist": "Gist 열기",
+  "Create a classic token at github.com/settings/tokens with only the gist scope, then enter it on every device. The token stays in this browser and is sent only to GitHub. Secret Gists can be read by anyone who has their link.": "github.com/settings/tokens에서 gist 권한만 선택한 클래식 토큰을 만들고 모든 기기에 같은 토큰을 입력하세요. 토큰은 이 브라우저에 저장되며 GitHub로만 전송됩니다. 비밀 Gist는 링크를 가진 누구나 읽을 수 있습니다."
 }

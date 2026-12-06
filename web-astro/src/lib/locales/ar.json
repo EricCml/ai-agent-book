@@ -190,5 +190,19 @@
   "Afterword": "الخاتمة",
   "Appendix": "الملحق",
   "View source": "عرض المصدر",
-  "{section} · Saved in this browser": "{section} · محفوظ في هذا المتصفح"
+  "{section} · Saved in this browser": "{section} · محفوظ في هذا المتصفح",
+  "Sync across devices": "المزامنة بين الأجهزة",
+  "Sync is off. Highlights stay in this browser.": "المزامنة متوقفة. تبقى التظليلات في هذا المتصفح فقط.",
+  "Synced with a GitHub Gist.": "تمت المزامنة مع GitHub Gist.",
+  "Syncing…": "جارٍ المزامنة…",
+  "Sync failed. Check your connection and try again.": "فشلت المزامنة. تحقق من اتصالك وحاول مرة أخرى.",
+  "Sync failed. The GitHub token is invalid or has expired.": "فشلت المزامنة. رمز GitHub غير صالح أو منتهي الصلاحية.",
+  "Sync failed. The token needs the gist scope, or GitHub is rate limiting it.": "فشلت المزامنة. يحتاج الرمز إلى نطاق gist، أو أن GitHub يحدّ من الطلبات.",
+  "Could not save the token in this browser.": "تعذّر حفظ الرمز في هذا المتصفح.",
+  "GitHub token": "رمز GitHub",
+  "Turn on sync": "تشغيل المزامنة",
+  "Sync now": "مزامنة الآن",
+  "Turn off sync": "إيقاف المزامنة",
+  "Open Gist": "فتح الـ Gist",
+  "Create a classic token at github.com/settings/tokens with only the gist scope, then enter it on every device. The token stays in this browser and is sent only to GitHub. Secret Gists can be read by anyone who has their link.": "أنشئ رمزًا كلاسيكيًا على github.com/settings/tokens بنطاق gist فقط، ثم أدخل الرمز نفسه على كل جهاز. يُحفظ الرمز في هذا المتصفح ويُرسل إلى GitHub فقط. يمكن لأي شخص يملك الرابط قراءة Gist سري."
 }

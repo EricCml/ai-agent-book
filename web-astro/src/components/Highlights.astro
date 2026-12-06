@@ -2,7 +2,11 @@
 import { translator, type Locale } from '../lib/i18n';
 import Icon from './Icon.astro';
 import '../styles/highlights.css';
-const { locale = 'en', chapterNumber, sectionTitle = '' } = Astro.props as {
+const {
+  locale = 'en',
+  chapterNumber,
+  sectionTitle = '',
+} = Astro.props as {
   locale?: Locale;
   chapterNumber?: number;
   sectionTitle?: string;
@@ -57,8 +61,14 @@ const t = translator(locale);
   <p class="highlights-intro">
     {
       chapterNumber
-        ? t('Chapter {chapter} · Saved in this browser').replace('{chapter}', String(chapterNumber))
-        : t('{section} · Saved in this browser').replace('{section}', sectionTitle)
+        ? t('Chapter {chapter} · Saved in this browser').replace(
+            '{chapter}',
+            String(chapterNumber),
+          )
+        : t('{section} · Saved in this browser').replace(
+            '{section}',
+            sectionTitle,
+          )
     }
   </p>
   <p class="highlights-help">
@@ -86,6 +96,39 @@ const t = translator(locale);
       {t('If the download does not start, copy this backup into a .json file.')}
     </p>
   </div>
+  <section class="highlights-sync">
+    <h3>{t('Sync across devices')}</h3>
+    <p id="highlight-sync-status" role="status"></p>
+    <form id="highlight-sync-form" hidden>
+      <label for="highlight-sync-token">{t('GitHub token')}</label>
+      <input
+        id="highlight-sync-token"
+        type="password"
+        autocomplete="off"
+        spellcheck="false"
+        required
+      /><button id="highlight-sync-connect" type="submit">
+        {t('Turn on sync')}
+      </button>
+    </form>
+    <div id="highlight-sync-actions" class="highlights-sync-actions" hidden>
+      <button id="highlight-sync-now" type="button">{t('Sync now')}</button><a
+        id="highlight-sync-gist"
+        target="_blank"
+        rel="noopener noreferrer"
+        hidden>{t('Open Gist')}</a
+      ><button id="highlight-sync-off" type="button"
+        >{t('Turn off sync')}</button
+      >
+    </div>
+    <p class="highlights-sync-help">
+      {
+        t(
+          'Create a classic token at github.com/settings/tokens with only the gist scope, then enter it on every device. The token stays in this browser and is sent only to GitHub. Secret Gists can be read by anyone who has their link.',
+        )
+      }
+    </p>
+  </section>
   <p id="highlight-dialog-status" role="status"></p>
   <div id="highlight-undo" class="highlight-undo" hidden>
     <div>

@@ -190,5 +190,19 @@
   "Afterword": "Kata Penutup",
   "Appendix": "Lampiran",
   "View source": "Lihat sumber",
-  "{section} · Saved in this browser": "{section} · Tersimpan di peramban ini"
+  "{section} · Saved in this browser": "{section} · Tersimpan di peramban ini",
+  "Sync across devices": "Sinkronisasi antar perangkat",
+  "Sync is off. Highlights stay in this browser.": "Sinkronisasi nonaktif. Sorotan hanya disimpan di peramban ini.",
+  "Synced with a GitHub Gist.": "Disinkronkan dengan GitHub Gist.",
+  "Syncing…": "Menyinkronkan…",
+  "Sync failed. Check your connection and try again.": "Sinkronisasi gagal. Periksa koneksi dan coba lagi.",
+  "Sync failed. The GitHub token is invalid or has expired.": "Sinkronisasi gagal. Token GitHub tidak valid atau sudah kedaluwarsa.",
+  "Sync failed. The token needs the gist scope, or GitHub is rate limiting it.": "Sinkronisasi gagal. Token memerlukan cakupan gist, atau GitHub membatasi permintaan.",
+  "Could not save the token in this browser.": "Token tidak dapat disimpan di peramban ini.",
+  "GitHub token": "Token GitHub",
+  "Turn on sync": "Nyalakan sinkronisasi",
+  "Sync now": "Sinkronkan sekarang",
+  "Turn off sync": "Matikan sinkronisasi",
+  "Open Gist": "Buka Gist",
+  "Create a classic token at github.com/settings/tokens with only the gist scope, then enter it on every device. The token stays in this browser and is sent only to GitHub. Secret Gists can be read by anyone who has their link.": "Buat token klasik di github.com/settings/tokens dengan cakupan gist saja, lalu masukkan token yang sama di setiap perangkat. Token disimpan di peramban ini dan hanya dikirim ke GitHub. Siapa pun yang memiliki tautan dapat membaca Gist rahasia."
 }

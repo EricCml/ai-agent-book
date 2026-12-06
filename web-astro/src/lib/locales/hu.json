@@ -190,5 +190,19 @@
   "Afterword": "Utószó",
   "Appendix": "Függelék",
   "View source": "Forrás megtekintése",
-  "{section} · Saved in this browser": "{section} · Ebben a böngészőben tárolva"
+  "{section} · Saved in this browser": "{section} · Ebben a böngészőben tárolva",
+  "Sync across devices": "Szinkronizálás eszközök között",
+  "Sync is off. Highlights stay in this browser.": "A szinkronizálás ki van kapcsolva. A kiemelések csak ebben a böngészőben maradnak meg.",
+  "Synced with a GitHub Gist.": "Szinkronizálva egy GitHub Gist-tel.",
+  "Syncing…": "Szinkronizálás…",
+  "Sync failed. Check your connection and try again.": "A szinkronizálás sikertelen. Ellenőrizze a kapcsolatot, és próbálja újra.",
+  "Sync failed. The GitHub token is invalid or has expired.": "A szinkronizálás sikertelen. A GitHub-token érvénytelen vagy lejárt.",
+  "Sync failed. The token needs the gist scope, or GitHub is rate limiting it.": "A szinkronizálás sikertelen. A tokennek gist hatókör kell, vagy a GitHub korlátozza a kéréseket.",
+  "Could not save the token in this browser.": "A token nem menthető ebben a böngészőben.",
+  "GitHub token": "GitHub-token",
+  "Turn on sync": "Szinkronizálás bekapcsolása",
+  "Sync now": "Szinkronizálás most",
+  "Turn off sync": "Szinkronizálás kikapcsolása",
+  "Open Gist": "Gist megnyitása",
+  "Create a classic token at github.com/settings/tokens with only the gist scope, then enter it on every device. The token stays in this browser and is sent only to GitHub. Secret Gists can be read by anyone who has their link.": "Hozzon létre klasszikus tokent a github.com/settings/tokens oldalon csak gist hatókörrel, és minden eszközön ugyanazt a tokent adja meg. A token ebben a böngészőben tárolódik, és csak a GitHubnak kerül elküldésre. A titkos Gistet bárki elolvashatja, akinek megvan a hivatkozása."
 }

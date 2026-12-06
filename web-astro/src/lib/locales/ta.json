@@ -190,5 +190,19 @@
   "Afterword": "பின்னுரை",
   "Appendix": "பிற்சேர்க்கை",
   "View source": "மூலத்தைப் பார்க்க",
-  "{section} · Saved in this browser": "{section} · இந்த உலாவியில் சேமிக்கப்பட்டது"
+  "{section} · Saved in this browser": "{section} · இந்த உலாவியில் சேமிக்கப்பட்டது",
+  "Sync across devices": "சாதனங்களுக்கு இடையே ஒத்திசைவு",
+  "Sync is off. Highlights stay in this browser.": "ஒத்திசைவு அணைக்கப்பட்டுள்ளது. ஹைலைட்கள் இந்த உலாவியில் மட்டுமே சேமிக்கப்படும்.",
+  "Synced with a GitHub Gist.": "GitHub Gist உடன் ஒத்திசைக்கப்பட்டது.",
+  "Syncing…": "ஒத்திசைக்கிறது…",
+  "Sync failed. Check your connection and try again.": "ஒத்திசைவு தோல்வியடைந்தது. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
+  "Sync failed. The GitHub token is invalid or has expired.": "ஒத்திசைவு தோல்வியடைந்தது. GitHub டோக்கன் தவறானது அல்லது காலாவதியானது.",
+  "Sync failed. The token needs the gist scope, or GitHub is rate limiting it.": "ஒத்திசைவு தோல்வியடைந்தது. டோக்கனுக்கு gist அளவு தேவை, அல்லது GitHub கோரிக்கைகளை வரம்பிடுகிறது.",
+  "Could not save the token in this browser.": "டோக்கனை இந்த உலாவியில் சேமிக்க முடியவில்லை.",
+  "GitHub token": "GitHub டோக்கன்",
+  "Turn on sync": "ஒத்திசைவை இயக்கு",
+  "Sync now": "இப்போது ஒத்திசை",
+  "Turn off sync": "ஒத்திசைவை அணை",
+  "Open Gist": "Gist ஐத் திற",
+  "Create a classic token at github.com/settings/tokens with only the gist scope, then enter it on every device. The token stays in this browser and is sent only to GitHub. Secret Gists can be read by anyone who has their link.": "github.com/settings/tokens இல் gist அளவு மட்டும் கொண்ட கிளாசிக் டோக்கனை உருவாக்கி, ஒவ்வொரு சாதனத்திலும் அதே டோக்கனை உள்ளிடவும். டோக்கன் இந்த உலாவியில் சேமிக்கப்பட்டு GitHub க்கு மட்டுமே அனுப்பப்படும். இணைப்பைக் கொண்ட எவரும் ரகசிய Gist ஐப் படிக்கலாம்."
 }

@@ -190,5 +190,19 @@
   "Afterword": "אחרית דבר",
   "Appendix": "נספח",
   "View source": "הצגת המקור",
-  "{section} · Saved in this browser": "{section} · נשמר בדפדפן זה"
+  "{section} · Saved in this browser": "{section} · נשמר בדפדפן זה",
+  "Sync across devices": "סנכרון בין מכשירים",
+  "Sync is off. Highlights stay in this browser.": "הסנכרון כבוי. ההדגשות נשמרות רק בדפדפן הזה.",
+  "Synced with a GitHub Gist.": "סונכרן עם GitHub Gist.",
+  "Syncing…": "מסנכרן…",
+  "Sync failed. Check your connection and try again.": "הסנכרון נכשל. בדקו את החיבור ונסו שוב.",
+  "Sync failed. The GitHub token is invalid or has expired.": "הסנכרון נכשל. אסימון ה-GitHub אינו תקין או שפג תוקפו.",
+  "Sync failed. The token needs the gist scope, or GitHub is rate limiting it.": "הסנכרון נכשל. האסימון זקוק להרשאת gist, או ש-GitHub מגביל את הבקשות.",
+  "Could not save the token in this browser.": "לא ניתן לשמור את האסימון בדפדפן הזה.",
+  "GitHub token": "אסימון GitHub",
+  "Turn on sync": "הפעלת סנכרון",
+  "Sync now": "סנכרון עכשיו",
+  "Turn off sync": "כיבוי סנכרון",
+  "Open Gist": "פתיחת ה-Gist",
+  "Create a classic token at github.com/settings/tokens with only the gist scope, then enter it on every device. The token stays in this browser and is sent only to GitHub. Secret Gists can be read by anyone who has their link.": "צרו אסימון קלאסי ב-github.com/settings/tokens עם הרשאת gist בלבד והזינו את אותו אסימון בכל מכשיר. האסימון נשמר בדפדפן הזה ונשלח רק ל-GitHub. כל מי שיש לו את הקישור יכול לקרוא Gist סודי."
 }

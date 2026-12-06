@@ -190,5 +190,19 @@
   "Afterword": "Lời bạt",
   "Appendix": "Phụ lục",
   "View source": "Xem bản gốc",
-  "{section} · Saved in this browser": "{section} · Đã lưu trong trình duyệt này"
+  "{section} · Saved in this browser": "{section} · Đã lưu trong trình duyệt này",
+  "Sync across devices": "Đồng bộ giữa các thiết bị",
+  "Sync is off. Highlights stay in this browser.": "Đồng bộ đang tắt. Đánh dấu chỉ được lưu trong trình duyệt này.",
+  "Synced with a GitHub Gist.": "Đã đồng bộ với một GitHub Gist.",
+  "Syncing…": "Đang đồng bộ…",
+  "Sync failed. Check your connection and try again.": "Đồng bộ thất bại. Kiểm tra kết nối và thử lại.",
+  "Sync failed. The GitHub token is invalid or has expired.": "Đồng bộ thất bại. Mã thông báo GitHub không hợp lệ hoặc đã hết hạn.",
+  "Sync failed. The token needs the gist scope, or GitHub is rate limiting it.": "Đồng bộ thất bại. Mã thông báo cần phạm vi gist, hoặc GitHub đang giới hạn yêu cầu.",
+  "Could not save the token in this browser.": "Không thể lưu mã thông báo trong trình duyệt này.",
+  "GitHub token": "Mã thông báo GitHub",
+  "Turn on sync": "Bật đồng bộ",
+  "Sync now": "Đồng bộ ngay",
+  "Turn off sync": "Tắt đồng bộ",
+  "Open Gist": "Mở Gist",
+  "Create a classic token at github.com/settings/tokens with only the gist scope, then enter it on every device. The token stays in this browser and is sent only to GitHub. Secret Gists can be read by anyone who has their link.": "Tạo mã thông báo cổ điển tại github.com/settings/tokens chỉ với phạm vi gist, rồi nhập cùng một mã trên mọi thiết bị. Mã được lưu trong trình duyệt này và chỉ gửi tới GitHub. Bất kỳ ai có liên kết đều có thể đọc Gist bí mật."
 }

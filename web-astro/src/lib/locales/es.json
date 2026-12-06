@@ -190,5 +190,19 @@
   "Afterword": "Epílogo",
   "Appendix": "Apéndice",
   "View source": "Ver el original",
-  "{section} · Saved in this browser": "{section} · Guardado en este navegador"
+  "{section} · Saved in this browser": "{section} · Guardado en este navegador",
+  "Sync across devices": "Sincronizar entre dispositivos",
+  "Sync is off. Highlights stay in this browser.": "La sincronización está desactivada. Los resaltados se guardan solo en este navegador.",
+  "Synced with a GitHub Gist.": "Sincronizado con un Gist de GitHub.",
+  "Syncing…": "Sincronizando…",
+  "Sync failed. Check your connection and try again.": "Error al sincronizar. Comprueba tu conexión e inténtalo de nuevo.",
+  "Sync failed. The GitHub token is invalid or has expired.": "Error al sincronizar. El token de GitHub no es válido o ha caducado.",
+  "Sync failed. The token needs the gist scope, or GitHub is rate limiting it.": "Error al sincronizar. El token necesita el permiso gist, o GitHub está limitando las solicitudes.",
+  "Could not save the token in this browser.": "No se pudo guardar el token en este navegador.",
+  "GitHub token": "Token de GitHub",
+  "Turn on sync": "Activar sincronización",
+  "Sync now": "Sincronizar ahora",
+  "Turn off sync": "Desactivar sincronización",
+  "Open Gist": "Abrir Gist",
+  "Create a classic token at github.com/settings/tokens with only the gist scope, then enter it on every device. The token stays in this browser and is sent only to GitHub. Secret Gists can be read by anyone who has their link.": "Crea un token clásico en github.com/settings/tokens con solo el permiso gist y escribe el mismo token en cada dispositivo. El token se guarda en este navegador y solo se envía a GitHub. Cualquiera con el enlace puede leer un Gist secreto."
 }

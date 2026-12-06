@@ -79,6 +79,7 @@ npm test
 - Undo restores removed highlights with their saved notes and drafts, newest removal first.
   Undo history stays in the current page until you navigate away or reload.
 - Highlights and plain-text notes save in IndexedDB on this browser, with JSON backup export/import.
+- Optional cross-device sync through a secret GitHub Gist, turned on per browser with a GitHub token.
 - Choose Add note on a selection or click a highlight to edit it. Save note commits
   the note; unfinished drafts are stored separately and restored after closing or reloading.
 - Backups include notes and drafts for the current edition only. Import into the same language edition. Older highlight-only backups still import;
@@ -90,8 +91,20 @@ position uses a section and relative offset for each language edition. The homep
 offers Continue reading; the most recently read enabled chapter is resumed; normal chapter links start normally and section links
 take precedence. A reminder on the chapter page can resume your previous position. Highlights are scoped to this book, language,
 and chapter; clearing site data removes them, and private browsing may discard
-them on exit. They do not sync across devices or site origins. Export a backup
-before switching browsers or moving from localhost to a hosted preview.
+them on exit. Export a backup before switching browsers or moving from localhost
+to a hosted preview, or turn on sync to carry them across devices.
+
+Sync is off until a classic GitHub token with only the gist scope is entered
+in My highlights on every device, under the same GitHub account. The token stays
+in local storage and is sent only to GitHub; it can read and write every Gist of
+that account, and anyone with the link can read a secret Gist. One secret Gist
+holds all editions and chapters, one JSON file each. A chapter syncs when its
+page loads, when the tab regains focus, when My highlights opens, and shortly
+after each change. Each sync merges the Gist copy with this browser and publishes
+the result, so devices that edited offline keep both sets of changes: the newest
+version of a highlight or note wins, a newer draft never drops a note saved on
+another device, and a deletion stays deleted for a year.
+Storage and sync settings stay per site origin.
 
 Highlight anchoring stores the selected quote and surrounding text. Ambiguous
 or changed passages remain in My highlights as unmatched quotes. This first

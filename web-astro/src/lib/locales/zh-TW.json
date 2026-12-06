@@ -190,5 +190,19 @@
   "Afterword": "後記",
   "Appendix": "附錄",
   "View source": "檢視原文",
-  "{section} · Saved in this browser": "{section} · 儲存在此瀏覽器中"
+  "{section} · Saved in this browser": "{section} · 儲存在此瀏覽器中",
+  "Sync across devices": "跨裝置同步",
+  "Sync is off. Highlights stay in this browser.": "同步未開啟，畫線僅保存在此瀏覽器。",
+  "Synced with a GitHub Gist.": "已透過 GitHub Gist 同步。",
+  "Syncing…": "正在同步…",
+  "Sync failed. Check your connection and try again.": "同步失敗，請檢查網路連線後重試。",
+  "Sync failed. The GitHub token is invalid or has expired.": "同步失敗，GitHub 權杖無效或已過期。",
+  "Sync failed. The token needs the gist scope, or GitHub is rate limiting it.": "同步失敗，權杖需要 gist 權限，或被 GitHub 限流。",
+  "Could not save the token in this browser.": "無法在此瀏覽器中儲存權杖。",
+  "GitHub token": "GitHub 權杖",
+  "Turn on sync": "開啟同步",
+  "Sync now": "立即同步",
+  "Turn off sync": "關閉同步",
+  "Open Gist": "開啟 Gist",
+  "Create a classic token at github.com/settings/tokens with only the gist scope, then enter it on every device. The token stays in this browser and is sent only to GitHub. Secret Gists can be read by anyone who has their link.": "在 github.com/settings/tokens 建立僅勾選 gist 權限的傳統權杖，然後在每台裝置上輸入同一權杖。權杖儲存在此瀏覽器中，只會傳送給 GitHub。任何拿到連結的人都能讀取 Secret Gist。"
 }

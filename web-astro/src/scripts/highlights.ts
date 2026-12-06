@@ -1,6 +1,7 @@
 import { machineLanguage } from '../lib/machine-language';
 import { browserTranslator } from '../lib/i18n';
 import { createNoteEditor } from './note-editor';
+import { createHighlightSync } from './highlight-sync';
 import {
   anchor,
   parseBackup,
@@ -47,6 +48,7 @@ export async function initHighlights() {
       : '';
   }
   let noteEditor: ReturnType<typeof createNoteEditor> | undefined;
+  let sync: ReturnType<typeof createHighlightSync> | undefined;
   let pending: Annotation | null = null;
   let busy = false;
   let selectionHandedOff = false;
@@ -283,6 +285,7 @@ export async function initHighlights() {
       hideSelection();
       getSelection()?.removeAllRanges();
       await refresh();
+      sync?.schedule();
       notify(message);
     } catch {
       notify(
@@ -316,6 +319,7 @@ export async function initHighlights() {
           'Highlight storage is unavailable. Allow site storage and reload to try again.',
         );
     dialog.showModal();
+    if (sync?.enabled()) void sync.sync();
   });
   element('close-highlights').addEventListener('click', () => dialog.close());
   exportButton.disabled = true;
@@ -323,8 +327,12 @@ export async function initHighlights() {
   try {
     db = await openHighlights();
     await refresh();
-    noteEditor = createNoteEditor(db, refresh, notify, chapterKey);
+    sync = createHighlightSync({ db, chapter: chapterKey, refresh, notify });
+    noteEditor = createNoteEditor(db, refresh, notify, chapterKey, () =>
+      sync?.schedule(),
+    );
     importInput.disabled = false;
+    if (sync.enabled()) void sync.sync();
   } catch {
     db = undefined;
     notify(
@@ -523,9 +531,11 @@ export async function initHighlights() {
     }
   });
   window.addEventListener('focus', () => {
-    if (!busy && !pending && !dialog.open && !noteEditor?.isOpen())
+    if (!busy && !pending && !dialog.open && !noteEditor?.isOpen()) {
       refresh().catch(() =>
         notify(t('Could not reload highlights. Please reload the page.')),
       );
+      if (sync?.enabled()) void sync.sync();
+    }
   });
 }

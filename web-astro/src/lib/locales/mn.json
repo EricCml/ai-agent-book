@@ -190,5 +190,19 @@
   "Afterword": "Төгсгөлийн үг",
   "Appendix": "Хавсралт",
   "View source": "Эх файлыг үзэх",
-  "{section} · Saved in this browser": "{section} · Энэ хөтөчид хадгалсан"
+  "{section} · Saved in this browser": "{section} · Энэ хөтөчид хадгалсан",
+  "Sync across devices": "Төхөөрөмжүүд хооронд синхрончлох",
+  "Sync is off. Highlights stay in this browser.": "Синхрончлол унтраалттай. Тодруулгууд энэ хөтөчид хадгалагдана.",
+  "Synced with a GitHub Gist.": "GitHub Gist-тэй синхрончлогдлоо.",
+  "Syncing…": "Синхрончлож байна…",
+  "Sync failed. Check your connection and try again.": "Синхрончлол амжилтгүй боллоо. Холболтоо шалгаад дахин оролдоно уу.",
+  "Sync failed. The GitHub token is invalid or has expired.": "Синхрончлол амжилтгүй боллоо. GitHub токен хүчингүй буюу хугацаа нь дууссан байна.",
+  "Sync failed. The token needs the gist scope, or GitHub is rate limiting it.": "Синхрончлол амжилтгүй боллоо. Токенд gist зөвшөөрөл хэрэгтэй, эсвэл GitHub түүнийг хязгаарлаж байна.",
+  "Could not save the token in this browser.": "Токеныг энэ хөтөчид хадгалж чадсангүй.",
+  "GitHub token": "GitHub токен",
+  "Turn on sync": "Синхрончлолыг асаах",
+  "Sync now": "Одоо синхрончлох",
+  "Turn off sync": "Синхрончлолыг унтраах",
+  "Open Gist": "Gist-ийг нээх",
+  "Create a classic token at github.com/settings/tokens with only the gist scope, then enter it on every device. The token stays in this browser and is sent only to GitHub. Secret Gists can be read by anyone who has their link.": "github.com/settings/tokens хаягаас зөвхөн gist зөвшөөрөлтэй классик токен үүсгээд, төхөөрөмж бүр дээр оруулна уу. Токен энэ хөтөчид хадгалагдаж, зөвхөн GitHub-руу илгээгдэнэ. Нууц Gist-ийн холбоостой хэн бүхэн түүнийг уншиж чадна."
 }

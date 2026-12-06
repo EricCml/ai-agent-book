@@ -190,5 +190,19 @@
   "Afterword": "Sonsöz",
   "Appendix": "Ek",
   "View source": "Kaynağı görüntüle",
-  "{section} · Saved in this browser": "{section} · Bu tarayıcıda kayıtlı"
+  "{section} · Saved in this browser": "{section} · Bu tarayıcıda kayıtlı",
+  "Sync across devices": "Cihazlar arasında eşitleme",
+  "Sync is off. Highlights stay in this browser.": "Eşitleme kapalı. Vurgular yalnızca bu tarayıcıda saklanır.",
+  "Synced with a GitHub Gist.": "Bir GitHub Gist ile eşitlendi.",
+  "Syncing…": "Eşitleniyor…",
+  "Sync failed. Check your connection and try again.": "Eşitleme başarısız. Bağlantınızı kontrol edip yeniden deneyin.",
+  "Sync failed. The GitHub token is invalid or has expired.": "Eşitleme başarısız. GitHub belirteci geçersiz veya süresi dolmuş.",
+  "Sync failed. The token needs the gist scope, or GitHub is rate limiting it.": "Eşitleme başarısız. Belirtecin gist kapsamına ihtiyacı var ya da GitHub istekleri sınırlandırıyor.",
+  "Could not save the token in this browser.": "Belirteç bu tarayıcıya kaydedilemedi.",
+  "GitHub token": "GitHub belirteci",
+  "Turn on sync": "Eşitlemeyi aç",
+  "Sync now": "Şimdi eşitle",
+  "Turn off sync": "Eşitlemeyi kapat",
+  "Open Gist": "Gist'i aç",
+  "Create a classic token at github.com/settings/tokens with only the gist scope, then enter it on every device. The token stays in this browser and is sent only to GitHub. Secret Gists can be read by anyone who has their link.": "github.com/settings/tokens adresinde yalnızca gist kapsamıyla klasik bir belirteç oluşturun ve her cihazda aynı belirteci girin. Belirteç bu tarayıcıda saklanır ve yalnızca GitHub'a gönderilir. Bağlantıya sahip herkes gizli bir Gist'i okuyabilir."
 }

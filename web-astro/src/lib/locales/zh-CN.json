@@ -190,5 +190,19 @@
   "Afterword": "后记",
   "Appendix": "附录",
   "View source": "查看原文",
-  "{section} · Saved in this browser": "{section} · 保存在此浏览器中"
+  "{section} · Saved in this browser": "{section} · 保存在此浏览器中",
+  "Sync across devices": "跨设备同步",
+  "Sync is off. Highlights stay in this browser.": "同步未开启，划线仅保存在此浏览器。",
+  "Synced with a GitHub Gist.": "已通过 GitHub Gist 同步。",
+  "Syncing…": "正在同步…",
+  "Sync failed. Check your connection and try again.": "同步失败，请检查网络连接后重试。",
+  "Sync failed. The GitHub token is invalid or has expired.": "同步失败，GitHub 令牌无效或已过期。",
+  "Sync failed. The token needs the gist scope, or GitHub is rate limiting it.": "同步失败，令牌需要 gist 权限，或被 GitHub 限流。",
+  "Could not save the token in this browser.": "无法在此浏览器中保存令牌。",
+  "GitHub token": "GitHub 令牌",
+  "Turn on sync": "开启同步",
+  "Sync now": "立即同步",
+  "Turn off sync": "关闭同步",
+  "Open Gist": "打开 Gist",
+  "Create a classic token at github.com/settings/tokens with only the gist scope, then enter it on every device. The token stays in this browser and is sent only to GitHub. Secret Gists can be read by anyone who has their link.": "在 github.com/settings/tokens 创建仅勾选 gist 权限的经典令牌，然后在每台设备上输入同一令牌。令牌保存在此浏览器中，只会发送给 GitHub。任何拿到链接的人都能读取 Secret Gist。"
 }

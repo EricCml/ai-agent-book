@@ -198,6 +198,74 @@
   color: var(--muted);
   margin: 8px 0 0;
 }
+.highlights-sync {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.highlights-sync h3 {
+  margin: 0 0 6px;
+  font: 600 0.8125rem var(--sans);
+}
+#highlight-sync-status {
+  margin: 0 0 10px;
+  font-size: 0.8125rem;
+}
+#highlight-sync-status.is-error {
+  color: #b42318;
+}
+[data-theme='dark'] #highlight-sync-status.is-error {
+  color: #ff8a80;
+}
+.highlights-sync form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.highlights-sync form label {
+  flex-basis: 100%;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+#highlight-sync-token {
+  flex: 1 1 160px;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 0.75rem/1.4 monospace;
+}
+.highlights-sync form button,
+#highlight-sync-now {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.highlights-sync-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.75rem;
+}
+.highlights-sync-actions a,
+#highlight-sync-off {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.highlights-sync-help {
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin: 10px 0 0;
+}
 
 .highlight-selection button + button {
   border-left: 1px solid color-mix(in srgb, var(--bg) 35%, transparent);

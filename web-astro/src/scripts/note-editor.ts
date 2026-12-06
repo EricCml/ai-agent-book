@@ -7,6 +7,7 @@ export function createNoteEditor(
   refresh: () => Promise<void>,
   notify: (message: string) => void,
   chapterKey: string,
+  onWrite?: () => void,
 ) {
   const t = browserTranslator();
   const get = <T extends HTMLElement>(id: string) =>
@@ -37,6 +38,7 @@ export function createNoteEditor(
     writes = writes.then(async () => {
       try {
         await updateNote(db, record.id, { noteDraft });
+        onWrite?.();
         failedDrafts.delete(record.id);
         if (cache.get(record.id) === snapshot) cache.delete(record.id);
         if (editing?.id === record.id)
@@ -115,6 +117,7 @@ export function createNoteEditor(
           ? { noteDraft: undefined }
           : { note: value, noteDraft: undefined },
       );
+      onWrite?.();
       cache.delete(record.id);
       failedDrafts.delete(record.id);
       if (discardDraft) {
