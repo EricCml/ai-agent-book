@@ -80,8 +80,9 @@ jobs:
           path: site
 
   deploy:
-    # Publishing is owned by the canonical repository; forks still verify builds.
-    if: github.repository == 'bojieli/ai-agent-book' && github.event_name != 'pull_request'
+    # Publishing is owned by the canonical repository. This fork also publishes
+    # its own copy; other forks still only verify builds.
+    if: github.event_name != 'pull_request' && (github.repository == 'bojieli/ai-agent-book' || github.repository == 'EricCml/ai-agent-book')
     needs: build
     permissions:
       pages: write
