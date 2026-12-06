@@ -9,6 +9,7 @@ import {
 import {
   SyncError,
   syncChapter,
+  syncEverything,
   syncFilename,
 } from '../src/lib/highlight-sync.ts';
 
@@ -374,15 +375,27 @@ function github(gists = []) {
   };
   return { fetch, gists, calls };
 }
+// A browser's storage: one state per chapter, as the IndexedDB stores are.
 function backend(initial) {
-  let state = initial;
+  const states = new Map();
+  const stateOf = (key) => {
+    if (!states.has(key)) states.set(key, { highlights: [], deleted: [] });
+    return states.get(key);
+  };
+  if (initial) states.set(chapter, initial);
   return {
+    states,
     get state() {
-      return state;
+      return stateOf(chapter);
     },
-    async apply(remote) {
-      state = mergeSynced(state, remote ?? empty);
-      return state;
+    async chapters() {
+      return [...states]
+        .filter(([, state]) => state.highlights.length || state.deleted.length)
+        .map(([key]) => key);
+    },
+    async apply(remote, key = chapter) {
+      states.set(key, mergeSynced(stateOf(key), remote ?? empty));
+      return states.get(key);
     },
   };
 }
@@ -533,6 +546,116 @@ test('a Gist deleted between the listing and the fetch is recreated', async () =
     ).highlights.map((item) => item.id),
     ['b'],
   );
+});
+
+const elsewhere = 'ai-agents-in-depth:en:chapter4';
+const document = (key, highlights) =>
+  JSON.stringify(serializeSyncDocument({ highlights, deleted: [] }, key));
+
+test('turning sync on moves every chapter on either side, not just the open one', async () => {
+  const third = 'ai-agents-in-depth:en:chapter3';
+  const api = github([
+    {
+      id: 'shared',
+      html_url: 'https://gist.github.com/reader/shared',
+      description: 'ai-agent-book highlights sync',
+      files: {
+        'README.md': { content: 'notes' },
+        [syncFilename(elsewhere)]: {
+          content: document(elsewhere, [
+            record('from-elsewhere', { chapter: elsewhere }),
+          ]),
+        },
+      },
+    },
+  ]);
+  const store = backend({ highlights: [record('here')], deleted: [] });
+  store.states.set(third, {
+    highlights: [record('there', { chapter: third })],
+    deleted: [],
+  });
+  const result = await syncEverything({
+    settings,
+    backend: store,
+    fetch: api.fetch,
+  });
+  assert.deepEqual(result.pushedChapters.sort(), [chapter, third]);
+  assert.deepEqual(result.pulledChapters, [elsewhere]);
+  const contents = Object.fromEntries(
+    Object.entries(api.gists[0].files).map(([name, file]) => [
+      name,
+      file.content,
+    ]),
+  );
+  const idsIn = (key) =>
+    parseSyncDocument(
+      JSON.parse(contents[syncFilename(key)]),
+      key,
+    ).highlights.map((item) => item.id);
+  assert.deepEqual(idsIn(chapter), ['here']);
+  assert.deepEqual(idsIn(third), ['there']);
+  assert.deepEqual(idsIn(elsewhere), ['from-elsewhere']);
+  assert.deepEqual(
+    idsIn('ai-agents-in-depth:en:chapter2'),
+    ['here'],
+    'the file name maps back to its chapter key',
+  );
+  assert.deepEqual(
+    api.calls.map((call) => `${call.method} ${call.path}`),
+    [
+      'GET /gists?per_page=100&page=1',
+      'GET /gists/shared',
+      'PATCH /gists/shared',
+      'PATCH /gists/shared',
+    ],
+  );
+  assert.deepEqual(
+    store.states.get(elsewhere).highlights.map((item) => item.id),
+    ['from-elsewhere'],
+  );
+});
+
+test('the everyday sync leaves every chapter but the open one alone', async () => {
+  const api = github([
+    {
+      id: 'shared',
+      html_url: 'https://gist.github.com/reader/shared',
+      description: 'ai-agent-book highlights sync',
+      files: {
+        'README.md': { content: 'notes' },
+        [syncFilename(elsewhere)]: {
+          content: document(elsewhere, [
+            record('from-elsewhere', { chapter: elsewhere }),
+          ]),
+        },
+      },
+    },
+  ]);
+  const store = backend(empty);
+  const result = await syncChapter({
+    settings,
+    backend: store,
+    chapter,
+    fetch: api.fetch,
+  });
+  assert.deepEqual([result.pulled, result.pushed], [false, false]);
+  assert.equal(store.states.has(elsewhere), false);
+  assert.deepEqual(
+    api.calls.map((call) => `${call.method} ${call.path}`),
+    ['GET /gists?per_page=100&page=1', 'GET /gists/shared'],
+  );
+});
+
+test('nothing to move means nothing is published', async () => {
+  const api = github();
+  const result = await syncEverything({
+    settings,
+    backend: backend(empty),
+    fetch: api.fetch,
+  });
+  assert.deepEqual([result.pulled, result.pushed], [false, false]);
+  assert.deepEqual(Object.keys(api.gists[0].files), ['README.md']);
+  assert.equal(api.calls.at(-1).method, 'POST');
 });
 
 test('a deleted Gist is recreated instead of failing', async () => {

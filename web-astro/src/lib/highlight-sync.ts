@@ -176,44 +176,65 @@ function documentFrom(gist: Gist, chapter: string): SyncState | null {
 }
 
 export interface SyncBackend {
+  // Merges the remote copy of one chapter into this browser.
   apply(
     remote: SyncState | null,
+    chapter: string,
   ): Promise<SyncState & { localChanged: boolean; remoteChanged: boolean }>;
+  // Chapters that hold anything in this browser.
+  chapters(): Promise<string[]>;
 }
 
 export interface SyncResult {
   settings: SyncSettings;
   pulled: boolean;
   pushed: boolean;
+  // Which chapters each side had to adopt.
+  pulledChapters: string[];
+  pushedChapters: string[];
 }
+
+// Chapter keys contain no dots, so the file name maps back to the chapter.
+const chapterFromFilename = (name: string) =>
+  name.endsWith('.json')
+    ? name.slice(0, -'.json'.length).replaceAll('.', ':')
+    : null;
 
 // Pull, merge, push: every sync first adopts remote changes so two devices that
 // edited offline keep both, then publishes whatever the remote copy lacks.
-export async function syncChapter(options: {
-  settings: SyncSettings;
-  backend: SyncBackend;
-  chapter: string;
-  fetch?: Fetch;
-  keepalive?: boolean;
-}): Promise<SyncResult> {
+async function sync(
+  options: {
+    settings: SyncSettings;
+    backend: SyncBackend;
+    fetch?: Fetch;
+    keepalive?: boolean;
+  },
+  chapters: (gist: Gist) => string[],
+): Promise<SyncResult> {
   const client = { token: options.settings.token, fetch: options.fetch };
   const gist = await loadGist(client, options.settings.gistId);
-  const remote = documentFrom(gist, options.chapter);
-  const merged = await options.backend.apply(remote);
-  if (merged.remoteChanged) {
-    const content = JSON.stringify(
-      serializeSyncDocument(merged, options.chapter),
+  const pulledChapters: string[] = [];
+  const pushedChapters: string[] = [];
+  for (const chapter of new Set(chapters(gist))) {
+    const merged = await options.backend.apply(
+      documentFrom(gist, chapter),
+      chapter,
     );
-    await request<Gist>(client, `/gists/${encodeURIComponent(gist.id)}`, {
-      method: 'PATCH',
-      // Browsers drop keepalive bodies over 64 KiB, so a large chapter goes as a normal request.
-      keepalive:
-        options.keepalive &&
-        new TextEncoder().encode(content).length < keepaliveLimit,
-      body: JSON.stringify({
-        files: { [syncFilename(options.chapter)]: { content } },
-      }),
-    });
+    if (merged.localChanged) pulledChapters.push(chapter);
+    if (merged.remoteChanged) {
+      const content = JSON.stringify(serializeSyncDocument(merged, chapter));
+      await request<Gist>(client, `/gists/${encodeURIComponent(gist.id)}`, {
+        method: 'PATCH',
+        // Browsers drop keepalive bodies over 64 KiB, so a large chapter goes as a normal request.
+        keepalive:
+          options.keepalive &&
+          new TextEncoder().encode(content).length < keepaliveLimit,
+        body: JSON.stringify({
+          files: { [syncFilename(chapter)]: { content } },
+        }),
+      });
+      pushedChapters.push(chapter);
+    }
   }
   return {
     settings: {
@@ -221,7 +242,37 @@ export async function syncChapter(options: {
       gistId: gist.id,
       gistUrl: gist.html_url,
     },
-    pulled: merged.localChanged,
-    pushed: merged.remoteChanged,
+    pulled: pulledChapters.length > 0,
+    pushed: pushedChapters.length > 0,
+    pulledChapters,
+    pushedChapters,
   };
+}
+
+interface SyncOptions {
+  settings: SyncSettings;
+  backend: SyncBackend;
+  fetch?: Fetch;
+  keepalive?: boolean;
+}
+
+// One chapter: what page load, focus and edits use.
+export function syncChapter(
+  options: SyncOptions & { chapter: string },
+): Promise<SyncResult> {
+  return sync(options, () => [options.chapter]);
+}
+
+// Every chapter on either side: what turning sync on and "Sync now" use, so a
+// browser adopts the whole book in one go instead of chapter by chapter.
+export async function syncEverything(
+  options: SyncOptions,
+): Promise<SyncResult> {
+  const local = await options.backend.chapters();
+  return sync(options, (gist) => [
+    ...local,
+    ...Object.keys(gist.files ?? {}).flatMap(
+      (name) => chapterFromFilename(name) ?? [],
+    ),
+  ]);
 }
