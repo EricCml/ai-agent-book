@@ -338,7 +338,17 @@ function github(gists = []) {
     });
     if (pathname === '/gists' && method === 'GET') {
       const page = Number(searchParams.get('page'));
-      return json(gists.slice((page - 1) * 100, page * 100));
+      // GitHub listings describe a Gist's files without their contents.
+      const listed = (gist) => ({
+        ...gist,
+        files: Object.fromEntries(
+          Object.keys(gist.files).map((name) => [
+            name,
+            { filename: name, type: 'application/json', size: 0 },
+          ]),
+        ),
+      });
+      return json(gists.slice((page - 1) * 100, page * 100).map(listed));
     }
     if (pathname === '/gists' && method === 'POST') {
       const body = JSON.parse(init.body);
@@ -457,6 +467,72 @@ test('a second device finds the existing Gist beyond the first page and merges b
     chapter,
   );
   assert.deepEqual(ids(stored.highlights), ['a', 'b']);
+});
+
+test('a Gist found in the listing is fetched in full, because listings omit file contents', async () => {
+  const api = github();
+  const first = await syncChapter({
+    settings,
+    backend: backend({ highlights: [record('a', { note: 'n' })], deleted: [] }),
+    chapter,
+    fetch: api.fetch,
+  });
+  // What GitHub's listing really looks like: file metadata, no content.
+  const listing = await (
+    await api.fetch('https://api.github.com/gists?per_page=100&page=1', {
+      headers: { Authorization: 'Bearer ghp_test' },
+    })
+  ).json();
+  assert.equal(listing[0].files[syncFilename(chapter)].content, undefined);
+  const before = api.calls.length;
+  const other = backend(empty);
+  const second = await syncChapter({
+    settings: { ...settings, token: 'ghp_other' },
+    backend: other,
+    chapter,
+    fetch: api.fetch,
+  });
+  assert.equal(second.pulled, true);
+  assert.equal(second.pushed, false);
+  assert.deepEqual(
+    other.state.highlights.map((item) => [item.id, item.note]),
+    [['a', 'n']],
+  );
+  assert.deepEqual(
+    api.calls.slice(before).map((call) => `${call.method} ${call.path}`),
+    ['GET /gists?per_page=100&page=1', 'GET /gists/gist1'],
+  );
+  assert.equal(second.settings.gistId, first.settings.gistId);
+  assert.equal(api.gists.length, 1);
+});
+
+test('a Gist deleted between the listing and the fetch is recreated', async () => {
+  const api = github();
+  await syncChapter({
+    settings,
+    backend: backend({ highlights: [record('a')], deleted: [] }),
+    chapter,
+    fetch: api.fetch,
+  });
+  const live = api.fetch;
+  api.fetch = async (url, init) =>
+    url === 'https://api.github.com/gists/gist1'
+      ? new Response('{"message":"Not Found"}', { status: 404 })
+      : live(url, init);
+  const result = await syncChapter({
+    settings: { ...settings, token: 'ghp_other' },
+    backend: backend({ highlights: [record('b')], deleted: [] }),
+    chapter,
+    fetch: api.fetch,
+  });
+  assert.equal(result.settings.gistId, 'gist2');
+  assert.deepEqual(
+    parseSyncDocument(
+      JSON.parse(api.gists[1].files[syncFilename(chapter)].content),
+      chapter,
+    ).highlights.map((item) => item.id),
+    ['b'],
+  );
 });
 
 test('a deleted Gist is recreated instead of failing', async () => {
