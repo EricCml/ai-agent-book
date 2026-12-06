@@ -137,23 +137,30 @@ export function createSyncGist(client: GistClient): Promise<Gist> {
   });
 }
 
+// A Gist deleted behind our back is recreated later rather than treated as a failure.
+async function fetchGist(
+  client: GistClient,
+  gistId: string,
+): Promise<Gist | null> {
+  try {
+    return await request<Gist>(client, `/gists/${encodeURIComponent(gistId)}`);
+  } catch (error) {
+    if (!(error instanceof SyncError) || error.status !== 404) throw error;
+    return null;
+  }
+}
+
 async function loadGist(
   client: GistClient,
   gistId: string | null,
 ): Promise<Gist> {
-  if (gistId) {
-    try {
-      return await request<Gist>(
-        client,
-        `/gists/${encodeURIComponent(gistId)}`,
-      );
-    } catch (error) {
-      // A deleted Gist is recreated below rather than treated as a failure.
-      if (!(error instanceof SyncError) || error.status !== 404) throw error;
-    }
-  }
+  const known = gistId ? await fetchGist(client, gistId) : null;
+  if (known) return known;
+  // Listings describe a Gist's files without their contents, so a Gist found
+  // by description is only trusted once it has been fetched in full.
   const found = await findSyncGist(client);
-  return found ?? createSyncGist(client);
+  const complete = found && (await fetchGist(client, found.id));
+  return complete ?? createSyncGist(client);
 }
 
 function documentFrom(gist: Gist, chapter: string): SyncState | null {
